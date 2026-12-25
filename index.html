@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusVoice — College Complaint Management</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { overflow-x: hidden; }
+
+  .hero-section {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+
+  .hero-left {
+    background: var(--navy);
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200,85,42,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-brand { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+
+  .hero-brand-mark {
+    width: 46px; height: 46px;
+    background: var(--accent);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-brand-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .hero-brand-name small {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-label {
+    display: inline-block;
+    background: rgba(200,85,42,0.25);
+    color: #f4a07a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-title em { font-style: normal; color: #f4a07a; }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-stats { display: flex; gap: 32px; }
+
+  .hero-stat-val {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+  .hero-footer {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: rgba(255,255,255,0.3);
+  }
+
+  .hero-footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 56px;
+    background: var(--bg);
+  }
+
+  .login-card { width: 100%; max-width: 420px; }
+
+  .login-heading {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 700;
+    color: var(--navy); margin-bottom: 6px;
+  }
+
+  .login-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 36px; }
+
+  .demo-note {
+    background: var(--accent-light);
+    border: 1px solid var(--accent-mid);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 900px) {
+    .hero-section { grid-template-columns: 1fr; }
+    .hero-left { display: none; }
+    .hero-right { padding: 40px 24px; min-height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero-section">
+  <div class="hero-left">
+    <div class="hero-brand">
+      <div class="hero-brand-mark">
+        <svg width="24" height="24" fill="none" stroke="white" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <div class="hero-brand-name">CampusVoice<small>Complaint Management</small></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-label">Demo project · Fictional university</div>
+      <h1 class="hero-title">Your Voice<br><em>Deserves</em><br>to Be Heard</h1>
+      <p class="hero-desc">A transparent, structured platform for students to raise concerns and for administration to act — fast, fairly, and accountably.</p>
+    </div>
+
+    <div class="hero-footer">Student demo project</div>
+  </div>
+
+  <div class="hero-right">
+    <div class="login-card">
+      <div class="login-sub" style="margin-bottom:8px;font-weight:700">CampusVoice</div>
+      <div class="login-heading">Try the demo</div>
+      <div class="login-sub">Choose a view. No account or password needed.</div>
+
+      <div class="demo-note"><strong>Student project.</strong> The university, people and data are fictional. Please don't enter real personal details.</div>
+
+      <a class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;margin-bottom:12px" href="dashboard.html">Enter as Demo Student</a>
+      <a class="btn btn-ghost" style="width:100%;justify-content:center;padding:14px" href="admin.html">Enter as Demo Admin</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
